@@ -1,0 +1,12 @@
+# Avatar service dependencies (Python 3.10+, tested on 3.13).
+# Also requires the espeak-ng system package (phonemizer for the VITS model):
+#   winget install eSpeak-NG.eSpeak-NG
+flask
+flask-cors
+requests
+faster-whisper
+coqui-tts          # maintained fork of Coqui TTS — same `TTS` import name
+transformers<5     # coqui-tts 0.27.x breaks against transformers 5.x
+torchaudio         # must match your installed torch version
+numpy
+soundfile

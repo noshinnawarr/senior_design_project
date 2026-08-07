@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Node / CRA
+frontend/node_modules/
+frontend/build/
+
+# Databases (contain account tokens and session data)
+*.db
+
+# Large ML artifacts — exceed GitHub's 100MB limit
+backend/model.pkl
+backend/interaction.csv
+
+# Downloaded model weights (re-fetched on first run)
+backend/platform_service/models/
+
+# User-uploaded videos
+backend/platform_service/uploads/
+skills/

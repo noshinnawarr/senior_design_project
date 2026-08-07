@@ -1,0 +1,187 @@
+/* ── MindScroll design system ─────────────────────────────────────────────
+   One dark, calm theme shared by every page. Pages use these classes plus
+   small inline styles for the values that are truly dynamic (label colors,
+   viseme-driven animation).                                                */
+
+:root {
+  /* surfaces */
+  --bg: #0b0e14;
+  --bg-raised: #121724;
+  --surface: #151b2a;
+  --surface-2: #1a2135;
+  --border: #232c44;
+  --border-strong: #2e3a5c;
+
+  /* text */
+  --text: #e8ecf6;
+  --text-dim: #9aa5c0;
+  --text-faint: #5d6a8a;
+
+  /* brand + semantics */
+  --accent: #5c7cfa;
+  --accent-strong: #4263eb;
+  --accent-soft: rgba(92, 124, 250, 0.12);
+  --success: #51cf66;
+  --warning: #fcc419;
+  --danger: #ff6b6b;
+
+  /* attention labels */
+  --attentive: #51cf66;
+  --impulsive: #fcc419;
+  --distracted: #ff6b6b;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --font: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system,
+    Roboto, "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button { font-family: var(--font); }
+
+code {
+  font-family: Consolas, "Cascadia Code", Menlo, monospace;
+}
+
+/* ── layout ── */
+
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(92, 124, 250, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(76, 110, 245, 0.07), transparent 60%),
+    var(--bg);
+  display: flex;
+  justify-content: center;
+  padding: 44px 20px 56px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+.container--wide { max-width: 560px; }
+
+/* ── typography ── */
+
+.overline {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0 0 6px;
+}
+
+.h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+/* ── cards ── */
+
+.card {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.card + .card { margin-top: 14px; }
+
+/* ── buttons ── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: white;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease, background 0.15s ease,
+    border-color 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:hover { filter: brightness(1.12); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: default; filter: none; }
+
+.btn--primary {
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 6px 20px rgba(66, 99, 235, 0.35);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-dim);
+}
+.btn--ghost:hover { color: var(--text); border-color: var(--accent); filter: none; }
+
+.btn--danger { background: linear-gradient(180deg, #f03e3e, #c92a2a); }
+
+.btn--block { width: 100%; }
+
+/* ── small bits ── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  color: var(--text-dim);
+  background: var(--surface);
+}
+
+.divider { height: 1px; background: var(--border); border: 0; margin: 16px 0; }
+
+/* keyframes shared by pages */
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.float-in { animation: float-in 0.45s ease both; }
+.float-in--d1 { animation-delay: 0.06s; }
+.float-in--d2 { animation-delay: 0.12s; }
+.float-in--d3 { animation-delay: 0.18s; }
