@@ -40,6 +40,20 @@ frontend/                 React app — reels player, dashboard, avatar check-in
 SYSTEM_DESIGN.md          full system design document
 ```
 
+## Not in this repo
+
+Some files are excluded from version control (see [`.gitignore`](.gitignore))
+because of size or privacy:
+
+- `backend/model.pkl` (~1 GB) and `backend/interaction.csv` (~1.4 GB) — the
+  trained classifier and its training data. A fresh clone cannot serve
+  `POST /predict` until the model is regenerated with
+  `python backend/train_model.py` (or the files are copied in manually).
+- `backend/platform_service/models/` — faster-whisper weights, downloaded
+  automatically on first run.
+- `backend/platform_service/uploads/` — user-uploaded videos.
+- `*.db` — SQLite databases (accounts, tokens, session history).
+
 ## Running the demo (single laptop, CPU-only)
 
 Four processes:
